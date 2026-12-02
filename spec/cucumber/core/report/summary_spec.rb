@@ -10,7 +10,7 @@ describe Cucumber::Core::Report::Summary do
 
   let(:event_bus) { Cucumber::Core::EventBus.new }
   let(:passed_result) { Cucumber::Core::Test::Result::Passed.new(duration) }
-  let(:failed_result) { Cucumber::Core::Test::Result::Failed.new(message, duration, backtrace) }
+  let(:failed_result) { Cucumber::Core::Test::Result::Failed.new(duration, StandardError.new(message)) }
   let(:pending_result) { Cucumber::Core::Test::Result::Pending.new(duration) }
   let(:skipped_result) { Cucumber::Core::Test::Result::Skipped.new(duration) }
   let(:undefined_result) { Cucumber::Core::Test::Result::Undefined.new(duration) }

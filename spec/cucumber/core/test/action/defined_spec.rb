@@ -46,7 +46,7 @@ describe Cucumber::Core::Test::Action::Defined do
     end
 
     it 'returns a failed result when the block raises an error' do
-      exception = StandardError.new
+      exception = StandardError.new('this is an error')
       action = described_class.new { raise exception }
       result = action.execute
       expect(result).to be_failed

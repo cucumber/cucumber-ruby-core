@@ -7,16 +7,34 @@ module Cucumber
   module Core
     module Test
       module Result
-        class Failed < Raisable
+        class Failed
+          include BooleanMethods
+
+          attr_reader :exception, :duration
+
           def self.ok?
             false
+          end
+
+          def initialize(duration, exception)
+            @duration = duration
+            @exception = exception
           end
 
           def describe_to(visitor, *)
             visitor.failed(*)
             visitor.duration(duration, *)
-            visitor.exception(exception_sub_message.type, *)
+            visitor.exception(exception, *)
             self
+          end
+
+          def to_message
+            Cucumber::Messages::TestStepResult.new(
+              status: status,
+              duration: duration.to_message_duration,
+              message: exception.message,
+              exception: exception_sub_message
+            )
           end
 
           def status
@@ -29,6 +47,29 @@ module Cucumber
 
           def to_sym
             :failed
+          end
+
+          def with_duration(new_duration)
+            self.class.new(new_duration, exception)
+          end
+
+          def with_appended_backtrace(step)
+            exception.backtrace << step.backtrace_line if step.respond_to?(:backtrace_line)
+            self
+          end
+
+          def with_filtered_backtrace(filter)
+            self.class.new(duration, filter.new(exception.dup).exception)
+          end
+
+          private
+
+          def exception_sub_message
+            Cucumber::Messages::Exception.new(
+              type: exception.class.to_s,
+              message: exception.message,
+              stack_trace: exception.backtrace&.join("\n")
+            )
           end
         end
       end

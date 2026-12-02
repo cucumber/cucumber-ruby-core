@@ -401,9 +401,7 @@ describe Cucumber::Core::Test::Runner do
 
         allow(failing_hook).to receive(:skip).and_return(
           Cucumber::Core::Test::Result::Failed.new(
-            'This failed!',
-            Cucumber::Core::Test::Result::UnknownDuration.new,
-            ['backtrace line 1', 'backtrace line 2']
+            Cucumber::Core::Test::Result::UnknownDuration.new, instance_double(StandardError, backtrace: [], message: nil)
           )
         )
         test_case.describe_to(runner)

@@ -44,7 +44,7 @@ module Cucumber
           end
 
           def failed(exception)
-            Result::Failed.new(exception.message, @timer.duration, exception.backtrace)
+            Result::Failed.new(@timer.duration, exception)
           end
 
           def skipped
