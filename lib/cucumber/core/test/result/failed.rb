@@ -10,16 +10,13 @@ module Cucumber
         class Failed
           include BooleanMethods
 
-          attr_reader :duration, :exception
+          attr_reader :exception, :duration
 
           def self.ok?
             false
           end
 
           def initialize(duration, exception)
-            raise ArgumentError unless duration
-            raise ArgumentError unless exception
-
             @duration = duration
             @exception = exception
           end
@@ -27,8 +24,21 @@ module Cucumber
           def describe_to(visitor, *)
             visitor.failed(*)
             visitor.duration(duration, *)
-            visitor.exception(exception, *) if exception
+            visitor.exception(exception, *)
             self
+          end
+
+          def to_message
+            Cucumber::Messages::TestStepResult.new(
+              status: status,
+              duration: duration.to_message_duration,
+              message: exception.message,
+              exception: exception_sub_message
+            )
+          end
+
+          def status
+            Cucumber::Messages::TestStepResultStatus::FAILED
           end
 
           def to_s
@@ -37,20 +47,6 @@ module Cucumber
 
           def to_sym
             :failed
-          end
-
-          def to_message
-            begin
-              message = exception.backtrace.join("\n")
-            rescue NoMethodError
-              message = ''
-            end
-
-            Cucumber::Messages::TestStepResult.new(
-              status: Cucumber::Messages::TestStepResultStatus::FAILED,
-              duration: duration.to_message_duration,
-              message: message
-            )
           end
 
           def with_duration(new_duration)
@@ -64,6 +60,16 @@ module Cucumber
 
           def with_filtered_backtrace(filter)
             self.class.new(duration, filter.new(exception.dup).exception)
+          end
+
+          private
+
+          def exception_sub_message
+            Cucumber::Messages::Exception.new(
+              type: exception.class.to_s,
+              message: exception.message,
+              stack_trace: exception.backtrace&.join("\n")
+            )
           end
         end
       end
