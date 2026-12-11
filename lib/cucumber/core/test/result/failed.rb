@@ -7,10 +7,12 @@ module Cucumber
   module Core
     module Test
       module Result
+        # NB: This doesn't inherit from Raisable because it is not raised in a step definition, but rather is the result
+        # of a step definition raising an exception. As such it needs to be handled VERY differently!
         class Failed
           include BooleanMethods
 
-          attr_reader :exception, :duration
+          attr_reader :duration, :exception
 
           def self.ok?
             false
