@@ -26,6 +26,12 @@ module Cucumber
           rescue Result::Raisable => e
             e.with_duration(@timer.duration)
           rescue Exception => e
+            # We rescue Exception here because we want to catch all exceptions, irrespective of type
+            # This ensures that the running process doesn't get killed by an exception that occurs in a step definition,
+            # and that the test suite can continue to run.
+            #
+            # Naturally we will want to present a failure (For whatever reason - such as a spec failure), which is what
+            # this rescue block does. It wraps the exception in a Result::Failed, which is then returned to the caller.
             failed(e)
           end
 
