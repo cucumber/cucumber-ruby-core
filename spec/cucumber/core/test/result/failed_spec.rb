@@ -4,16 +4,17 @@ require 'cucumber/core/test/result'
 require 'support/duration_matcher'
 
 describe Cucumber::Core::Test::Result::Failed do
-  subject(:result) { described_class.new(duration, StandardError.new('error message')) }
+  subject(:result) { described_class.new(duration, exception) }
 
   let(:duration)   { Cucumber::Core::Test::Result::Duration.new(1 * 1_000 * 1_000) }
-  let(:visitor) { double }
   let(:filter_class) { double }
   let(:filter) { double }
+  let(:message) { double }
   let(:filtered_exception) { double }
-
-  before do
-    allow(visitor).to receive_messages(failed: nil, duration: nil, exception: nil)
+  let(:exception) do
+    raise StandardError.new, 'error message'
+  rescue StandardError => e
+    e
   end
 
   it 'does nothing if step has no backtrace line' do
@@ -44,8 +45,20 @@ describe Cucumber::Core::Test::Result::Failed do
   end
 
   describe '#describe_to' do
+    let(:visitor) { double }
+
+    before do
+      allow(visitor).to receive_messages(failed: nil, duration: nil, exception: nil)
+    end
+
     it 'is described as a failing test' do
       expect(visitor).to receive(:failed).with([1, 2, 3])
+
+      result.describe_to(visitor, [1, 2, 3])
+    end
+
+    it 'sets the duration' do
+      expect(visitor).to receive(:duration).with(duration, [1, 2, 3])
 
       result.describe_to(visitor, [1, 2, 3])
     end
@@ -68,6 +81,23 @@ describe Cucumber::Core::Test::Result::Failed do
 
     it 'has a duration' do
       expect(result.to_message.duration).to have_attributes(seconds: 0, nanos: 1_000_000)
+    end
+
+    it 'has a message' do
+      expect(result.to_message.message).to eq(exception.message)
+    end
+
+    it 'has an exception object' do
+      result.with_appended_backtrace(double(backtrace_line: 'Line 1'))
+      result.with_appended_backtrace(double(backtrace_line: 'Line 2'))
+      result.with_appended_backtrace(double(backtrace_line: 'Line 3'))
+
+      expect(result.to_message.exception)
+        .to have_attributes(
+          type: 'StandardError',
+          message: 'error message',
+          stack_trace: a_string_ending_with("Line 1\nLine 2\nLine 3")
+        )
     end
   end
 
