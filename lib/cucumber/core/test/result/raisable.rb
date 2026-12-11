@@ -21,19 +21,12 @@ module Cucumber
           end
 
           def to_message
-            if message
-              Cucumber::Messages::TestStepResult.new(
-                status: status,
-                duration: duration.to_message_duration,
-                message: message,
-                exception: exception_sub_message
-              )
-            else
-              Cucumber::Messages::TestStepResult.new(
-                status: status,
-                duration: duration.to_message_duration
-              )
-            end
+            Cucumber::Messages::TestStepResult.new(
+              status: status,
+              duration: duration.to_message_duration,
+              message: message,
+              exception: exception_sub_message
+            )
           end
 
           def with_appended_backtrace(step)
