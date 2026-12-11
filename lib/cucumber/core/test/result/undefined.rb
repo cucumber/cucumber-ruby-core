@@ -18,11 +18,8 @@ module Cucumber
             self
           end
 
-          def to_message
-            Cucumber::Messages::TestStepResult.new(
-              status: Cucumber::Messages::TestStepResultStatus::UNDEFINED,
-              duration: duration.to_message_duration
-            )
+          def status
+            Cucumber::Messages::TestStepResultStatus::UNDEFINED
           end
 
           def to_s
