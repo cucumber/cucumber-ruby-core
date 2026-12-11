@@ -7,20 +7,14 @@ describe Cucumber::Core::Test::Result::Failed do
   subject(:result) { described_class.new(duration, exception) }
 
   let(:duration)   { Cucumber::Core::Test::Result::Duration.new(1 * 1_000 * 1_000) }
-  let(:visitor) { double }
   let(:filter_class) { double }
   let(:filter) { double }
   let(:message) { double }
-  let(:backtrace) { ['error1 line 7', 'error2 line 14'] }
   let(:filtered_exception) { double }
   let(:exception) do
     raise StandardError.new, 'error message'
   rescue StandardError => e
     e
-  end
-
-  before do
-    allow(visitor).to receive_messages(failed: nil, duration: nil, exception: nil)
   end
 
   it 'does nothing if step has no backtrace line' do
@@ -51,6 +45,12 @@ describe Cucumber::Core::Test::Result::Failed do
   end
 
   describe '#describe_to' do
+    let(:visitor) { double }
+
+    before do
+      allow(visitor).to receive_messages(failed: nil, duration: nil, exception: nil)
+    end
+
     it 'is described as a failing test' do
       expect(visitor).to receive(:failed).with([1, 2, 3])
 
