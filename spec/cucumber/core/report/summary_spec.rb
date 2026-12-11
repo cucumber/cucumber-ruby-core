@@ -9,17 +9,14 @@ describe Cucumber::Core::Report::Summary do
   subject(:summary) { described_class.new(event_bus) }
 
   let(:event_bus) { Cucumber::Core::EventBus.new }
-  let(:passed_result) { Cucumber::Core::Test::Result::Passed.new(duration) }
-  let(:failed_result) { Cucumber::Core::Test::Result::Failed.new(duration, StandardError.new(message)) }
-  let(:pending_result) { Cucumber::Core::Test::Result::Pending.new(duration) }
-  let(:skipped_result) { Cucumber::Core::Test::Result::Skipped.new(duration) }
-  let(:undefined_result) { Cucumber::Core::Test::Result::Undefined.new(duration) }
-  let(:duration) { double }
-  let(:message) { 'This failed!' }
+  let(:passed_result) { Cucumber::Core::Test::Result::Passed.new(1) }
+  let(:failed_result) { Cucumber::Core::Test::Result::Failed.new(1, StandardError.new('This failed')) }
+  let(:pending_result) { Cucumber::Core::Test::Result::Pending.new(1) }
+  let(:skipped_result) { Cucumber::Core::Test::Result::Skipped.new(1) }
+  let(:undefined_result) { Cucumber::Core::Test::Result::Undefined.new(1) }
+  let(:test_case) { double }
 
   describe 'test case summary' do
-    let(:test_case) { double }
-
     it 'counts passed test cases' do
       event_bus.test_case_finished(test_case, passed_result)
 
@@ -129,8 +126,6 @@ describe Cucumber::Core::Report::Summary do
   end
 
   describe '#ok?' do
-    let(:test_case) { double }
-
     it 'passed test cases are ok' do
       event_bus.test_case_finished(test_case, passed_result)
 
