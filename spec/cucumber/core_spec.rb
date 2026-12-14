@@ -80,9 +80,12 @@ describe Cucumber::Core do
     context 'when compiling using a tag expression' do
       it 'filters out test cases based on a tag expression' do
         visitor = double.as_null_object
-        expect(visitor).to receive(:test_case) { |test_case| expect(test_case.name).to eq('foo') }.once
+        test_case_names = []
+        allow(visitor).to receive(:test_case) { |test_case| test_case_names << test_case.name }
 
-        compile([tagged_gherkin_document], visitor, [Cucumber::Core::Test::TagFilter.new(['@a', '@b'])])
+        compile([tagged_gherkin_document], visitor, [Cucumber::Core::Test::TagFilter.new(%w[@a @b])])
+
+        expect(test_case_names).to eq(['foo'])
       end
     end
   end
