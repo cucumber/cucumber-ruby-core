@@ -11,7 +11,7 @@ Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blo
 ## [Unreleased]
 ### Changed
 - **BREAKING CHANGE:** Completely rewrites the contract about the shape / content of each type of result message.
-See upgrading notes for [21.0.0.md](upgrading_notes/20.0.0.md#upgrading-to-cucumber-core-2000), for full changes
+See upgrading notes for [21.0.0.md](upgrading_notes/21.0.0.md#upgrading-to-cucumber-core-2100), for full changes
 
 ## [20.1.0] - 2026-11-02
 ### Added
