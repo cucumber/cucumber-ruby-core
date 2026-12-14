@@ -9,6 +9,9 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blob/master/CONTRIBUTING.md) for more info on how to contribute to Cucumber.
 
 ## [Unreleased]
+### Changed
+- **BREAKING CHANGE:** Completely rewrites the contract about the shape / content of each type of result message.
+See upgrading notes for [21.0.0.md](upgrading_notes/21.0.0.md#upgrading-to-cucumber-core-2100), for full changes
 
 ## [20.1.0] - 2026-11-02
 ### Added
