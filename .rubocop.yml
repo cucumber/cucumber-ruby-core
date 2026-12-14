@@ -49,3 +49,6 @@ Style/Documentation:
 Style/RegexpLiteral:
   EnforcedStyle: slashes
   AllowInnerSlashes: true
+
+Metrics/ParameterLists:
+  CountKeywordArgs: false

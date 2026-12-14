@@ -12,6 +12,7 @@ Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blo
 ### Changed
 - **BREAKING CHANGE:** Completely rewrites the contract about the shape / content of each type of result message.
 See upgrading notes for [21.0.0.md](upgrading_notes/21.0.0.md#upgrading-to-cucumber-core-2100), for full changes
+- **BREAKING CHANGE:** `Cucumber::Core::Test::Case.new` now takes keyword arguments (`id:`, `name:`, `test_steps:`, `location:`, `parent_locations:`, `tags:`, `language:`, `around_hooks:`) instead of positional ones
 
 ## [20.1.0] - 2026-11-02
 ### Added

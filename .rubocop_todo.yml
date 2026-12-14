@@ -35,11 +35,6 @@ Metrics/MethodLength:
 Metrics/ModuleLength:
   Max: 103
 
-# Offense count: 1
-# Configuration parameters: CountKeywordArgs, MaxOptionalParameters.
-Metrics/ParameterLists:
-  Max: 8
-
 # Offense count: 5
 # This cop supports unsafe autocorrection (--autocorrect-all).
 RSpec/EmptyExampleGroup:

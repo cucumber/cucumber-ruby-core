@@ -13,7 +13,7 @@ describe Cucumber::Core::Test::Case do
   let(:parent_locations) { double }
   let(:tags) { double }
   let(:language) { double }
-  let(:test_case) { described_class.new(id, name, test_steps, location, parent_locations, tags, language) }
+  let(:test_case) { described_class.new(id: id, name: name, test_steps: test_steps, location: location, parent_locations: parent_locations, tags: tags, language: language) }
   let(:test_steps) { [double, double] }
 
   describe '#describe_to' do
@@ -40,7 +40,8 @@ describe Cucumber::Core::Test::Case do
       expect(first_hook).to receive(:describe_to).ordered.and_yield
       expect(second_hook).to receive(:describe_to).ordered.and_yield
       around_hooks = [first_hook, second_hook]
-      described_class.new(id, name, [], location, parent_locations, tags, language, around_hooks).describe_to(visitor, double)
+      described_class.new(id: id, name: name, test_steps: [], location: location, parent_locations: parent_locations, tags: tags, language: language, around_hooks: around_hooks).describe_to(visitor,
+                                                                                                                                                                                              double)
     end
   end
 
