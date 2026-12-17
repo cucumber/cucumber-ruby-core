@@ -42,7 +42,8 @@ module Cucumber
         location = location_from_pickle(pickle)
         parent_locations = parent_locations_from_pickle(pickle)
         tags = tags_from_pickle(pickle, uri)
-        Test::Case.new(id_generator.new_id, pickle.name, test_steps, location, parent_locations, tags, pickle.language).tap do |test_case|
+        Test::Case.new(id: id_generator.new_id, name: pickle.name, test_steps: test_steps, location: location, parent_locations: parent_locations, tags: tags,
+                       language: pickle.language).tap do |test_case|
           @event_bus.test_case_created(test_case, pickle)
         end
       end
