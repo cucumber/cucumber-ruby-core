@@ -94,6 +94,33 @@ describe Cucumber::Core::Test::LocationsFilter do
     expect(receiver.test_case_locations).to eq(locations)
   end
 
+  context 'when the same file is referred to by different paths' do
+    it 'matches a filter location with a leading ./ to test cases in the file' do
+      filter = described_class.new([to_location("./#{file}", 5)])
+      compile([doc], receiver, [filter])
+      expect(receiver.test_case_locations).to eq([to_location(file, 5)])
+    end
+
+    it 'matches a wildcard filter location with a leading ./ to all test cases in the file' do
+      filter = described_class.new([to_location("./#{file}")])
+      compile([doc], receiver, [filter])
+      expect(receiver.test_case_locations).to eq(
+        [
+          to_location(file, 5), to_location(file, 10), to_location(file, 14), to_location(file, 17),
+          to_location(file, 23), to_location(file, 33), to_location(file, 36), to_location(file, 40),
+          to_location(file, 43)
+        ]
+      )
+    end
+
+    it 'matches a filter location to test cases in a document whose uri has a leading ./' do
+      doc_with_relative_uri = Cucumber::Core::Gherkin::Document.new("./#{file}", doc.body)
+      filter = described_class.new([to_location(file, 5)])
+      compile([doc_with_relative_uri], receiver, [filter])
+      expect(receiver.test_case_locations).to eq([to_location(file, 5)])
+    end
+  end
+
   it 'returns all locations in a specific file when a specific line is omitted' do
     filter = described_class.new([to_location(file)])
     compile([doc], receiver, [filter])
