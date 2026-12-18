@@ -50,6 +50,28 @@ module Cucumber
           end
         end
 
+        describe 'path normalization' do
+          it 'removes a leading ./ from the file' do
+            expect(described_class.new('./foo.feature', 12).file).to eq('foo.feature')
+            expect(described_class.new('./foo.feature').file).to eq('foo.feature')
+          end
+
+          it 'resolves empty, . and .. segments in the file' do
+            expect(described_class.new('features//other/./../path/to/the.feature').file).to eq('features/path/to/the.feature')
+          end
+
+          it 'leaves an already normalized path alone' do
+            expect(described_class.new('../foo.feature').file).to eq('../foo.feature')
+            expect(described_class.new('/path/to/foo.feature').file).to eq('/path/to/foo.feature')
+          end
+
+          it 'treats locations for the same file as equal and matching' do
+            expect(described_class.new('./foo.feature', 12)).to eq(described_class.new('foo.feature', 12))
+            expect(described_class.new('./foo.feature', 12)).to be_match(described_class.new('foo.feature'))
+            expect(described_class.new('./foo.feature')).to be_match(described_class.new('foo.feature', 12))
+          end
+        end
+
         describe '#match?' do
           let(:matching) { described_class.new(file, line) }
           let(:same_file_other_line) { described_class.new(file, double) }

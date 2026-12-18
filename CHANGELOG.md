@@ -13,6 +13,10 @@ Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blo
 - **BREAKING CHANGE:** Completely rewrites the contract about the shape / content of each type of result message.
 See upgrading notes for [21.0.0.md](upgrading_notes/21.0.0.md#upgrading-to-cucumber-core-2100), for full changes
 
+### Fixed
+- `Cucumber::Core::Test::Location` now normalizes the file path it is given, so locations that refer to the same file with
+different paths (e.g. `./features/x.feature` and `features/x.feature`) are matched by `LocationsFilter`
+
 ## [20.1.0] - 2026-11-02
 ### Added
 - Moved the version definition to `lib/cucumber/core/version.rb` and updated the gemspec to use `Cucumber::Core::VERSION`
