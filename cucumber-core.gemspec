@@ -13,7 +13,7 @@ Gem::Specification.new do |s|
   s.platform    = Gem::Platform::RUBY
   s.license     = 'MIT'
   s.required_ruby_version = '>= 3.3'
-  s.required_rubygems_version = '>= 3.2.8'
+  s.required_rubygems_version = '> 3.2.7'
 
   s.metadata = {
     'bug_tracker_uri' => 'https://github.com/cucumber/cucumber-ruby-core/issues',
@@ -25,8 +25,8 @@ Gem::Specification.new do |s|
   }
 
   s.add_dependency 'cucumber-gherkin', '> 36', '< 44'
-  s.add_dependency 'cucumber-messages', '> 31', '< 36'
-  s.add_dependency 'cucumber-tag-expressions', '> 6', '< 12'
+  s.add_dependency 'cucumber-messages', '> 31', '< 37'
+  s.add_dependency 'cucumber-tag-expressions', '> 6', '< 13'
 
   s.add_development_dependency 'rake', '~> 13.3'
   s.add_development_dependency 'rspec', '~> 3.13'

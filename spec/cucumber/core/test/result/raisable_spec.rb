@@ -4,10 +4,10 @@ require 'cucumber/core/test/result'
 require 'support/duration_matcher'
 
 describe Cucumber::Core::Test::Result::Raisable do
+  subject(:result) { described_class.new }
+
   let(:visitor) { double }
   let(:args)    { double }
-
-  subject(:result) { described_class.new }
 
   context 'with or without backtrace' do
     it 'does nothing if step has no backtrace line' do

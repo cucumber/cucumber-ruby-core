@@ -371,7 +371,7 @@ describe Cucumber::Core::Test::LocationsFilter do
     let(:docs) do
       50.times.map do |feature_number|
         gherkin("features/test_#{feature_number}.feature") do
-          feature do
+          feature 'A feature' do
             50.times.each do |scenario_number|
               scenario "scenario #{scenario_number}" do
                 step 'text'

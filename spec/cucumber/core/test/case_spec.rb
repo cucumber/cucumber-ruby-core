@@ -110,7 +110,7 @@ describe Cucumber::Core::Test::Case do
   describe 'equality' do
     let(:feature_code) do
       gherkin('features/foo.feature') do
-        feature do
+        feature 'A feature' do
           scenario do
             step 'text'
           end
