@@ -13,7 +13,7 @@ describe Cucumber::Core::Filter do
 
     let(:doc) do
       gherkin do
-        feature do
+        feature 'A feature' do
           scenario 'First Scenario' do
             step 'a step'
           end

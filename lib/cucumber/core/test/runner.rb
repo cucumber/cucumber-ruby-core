@@ -26,19 +26,9 @@ module Cucumber
         end
 
         def test_case(test_case, &descend)
-          @attempt = @current_test_case == test_case ? @attempt + 1 : 1
-          @current_test_case = test_case
-          @current_test_case_started_id = id_generator.new_id
-          @running_test_case = RunningTestCase.new
-          @running_test_step = nil
-          event_bus.test_case_started(test_case)
-          event_bus.envelope(to_test_case_started_envelope(test_case))
-
+          start_test_case(test_case)
           descend.call(self)
-
-          result = calculate_test_case_result(test_case)
-          event_bus.envelope(to_test_case_finished_envelope(test_case, result))
-          event_bus.test_case_finished(test_case, result)
+          finish_test_case(test_case)
           self
         end
 
@@ -72,6 +62,22 @@ module Cucumber
           else
             running_test_case.result
           end
+        end
+
+        def finish_test_case(test_case)
+          result = calculate_test_case_result(test_case)
+          event_bus.envelope(to_test_case_finished_envelope(test_case, result))
+          event_bus.test_case_finished(test_case, result)
+        end
+
+        def start_test_case(test_case)
+          @attempt = @current_test_case == test_case ? @attempt + 1 : 1
+          @current_test_case = test_case
+          @current_test_case_started_id = id_generator.new_id
+          @running_test_case = RunningTestCase.new
+          @running_test_step = nil
+          event_bus.test_case_started(test_case)
+          event_bus.envelope(to_test_case_started_envelope(test_case))
         end
 
         def to_test_case_started_envelope(test_case)

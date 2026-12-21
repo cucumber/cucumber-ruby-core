@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'set'
-
 module Cucumber
   module Core
     module Test
@@ -38,27 +36,17 @@ module Cucumber
         end
 
         Wildcard = Struct.new(:file) do
-          def to_s
-            file
-          end
+          def to_s = file
 
-          def match?(other)
-            other.file == file
-          end
+          def match?(other) = other.file == file
 
-          def include?(_lines)
-            true
-          end
+          def include?(_lines) = true
         end
 
         Precise = Struct.new(:file, :lines) do
-          def include?(other_lines)
-            lines.include?(other_lines)
-          end
+          def include?(other_lines) = lines.include?(other_lines)
 
-          def line
-            lines.first
-          end
+          def line = lines.first
 
           def match?(other)
             return false unless other.file == file
@@ -66,17 +54,11 @@ module Cucumber
             other.include?(lines)
           end
 
-          def to_s
-            [file, lines.to_s].join(':')
-          end
+          def to_s = [file, lines.to_s].join(':')
 
-          def hash
-            [self.class, to_s].hash
-          end
+          def hash = [self.class, to_s].hash
 
-          def to_str
-            to_s
-          end
+          def to_str = to_s
 
           def merge(multiline_arg)
             new_lines = (0..multiline_arg.lines_count).map do |offset|
@@ -85,37 +67,23 @@ module Cucumber
             Location.new(file, new_lines)
           end
 
-          def on_line(new_line)
-            Location.new(file, new_line)
-          end
+          def on_line(new_line) = Location.new(file, new_line)
 
-          def inspect
-            "<#{self.class}: #{self}>"
-          end
+          def inspect = "<#{self.class}: #{self}>"
         end
 
         Lines = Struct.new(:data) do
           protected :data
 
-          def initialize(raw_data)
-            super(Array(raw_data).to_set)
-          end
+          def initialize(raw_data) = super(Array(raw_data).to_set)
 
-          def first
-            data.first
-          end
+          def first = data.first
 
-          def min
-            data.min
-          end
+          def min = data.min
 
-          def max
-            data.max
-          end
+          def max = data.max
 
-          def include?(other)
-            other.data.subset?(data) || data.subset?(other.data)
-          end
+          def include?(other) = other.data.subset?(data) || data.subset?(other.data)
 
           def +(other)
             new_data = data + other.data
@@ -129,30 +97,20 @@ module Cucumber
             data.to_a.join(':')
           end
 
-          def inspect
-            "<#{self.class}: #{self}>"
-          end
+          def inspect = "<#{self.class}: #{self}>"
 
           protected
 
-          def range?
-            data.size == (data.max - data.min + 1)
-          end
+          def range? = data.size == (data.max - data.min + 1)
         end
       end
 
       module HasLocation
-        def file_colon_line
-          location.to_s
-        end
+        def file_colon_line = location.to_s
 
-        def file
-          location.file
-        end
+        def file = location.file
 
-        def line
-          location.line
-        end
+        def line = location.line
 
         def location
           raise('Please set @location in the constructor') unless defined?(@location)
@@ -160,9 +118,7 @@ module Cucumber
           @location
         end
 
-        def attributes
-          [tags, comments, multiline_arg].flatten
-        end
+        def attributes = [tags, comments, multiline_arg].flatten
 
         def tags
           # will be overridden by nodes that actually have tags

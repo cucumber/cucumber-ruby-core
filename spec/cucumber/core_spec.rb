@@ -15,7 +15,7 @@ describe Cucumber::Core do
 
   let(:tagged_gherkin_document) do
     gherkin do
-      feature do
+      feature 'A feature' do
         scenario tags: '@b' do
           step 'text'
         end
@@ -41,7 +41,7 @@ describe Cucumber::Core do
     context 'with two scenarios' do
       let(:gherkin_document) do
         gherkin do
-          feature do
+          feature 'A feature' do
             background do
               step 'text'
             end
@@ -221,7 +221,7 @@ describe Cucumber::Core do
       end
       let(:gherkin_document) do
         gherkin do
-          feature do
+          feature 'A feature' do
             scenario do
               step 'text'
             end

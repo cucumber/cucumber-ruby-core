@@ -59,11 +59,11 @@ module Cucumber
             let(:precise) { described_class.new(file, line) }
 
             it 'matches a precise location of the same file and line' do
-              expect(matching).to be_match(precise)
+              expect(matching.match?(precise)).to be(true)
             end
 
             it 'does not match a precise location on a different line in the same file' do
-              expect(matching).not_to be_match(same_file_other_line)
+              expect(matching.match?(same_file_other_line)).to be(false)
             end
           end
 
@@ -71,15 +71,15 @@ module Cucumber
             let(:wildcard) { described_class.new(file) }
 
             it 'matches any location with the same filename' do
-              expect(wildcard).to be_match(matching)
+              expect(wildcard.match?(matching)).to be(true)
             end
 
             it 'is matched by any location of the same file' do
-              expect(matching).to be_match(wildcard)
+              expect(matching.match?(wildcard)).to be(true)
             end
 
             it 'does not match a location in a different file' do
-              expect(wildcard).not_to be_match(not_matching)
+              expect(wildcard.match?(not_matching)).to be(false)
             end
           end
         end

@@ -84,7 +84,7 @@ describe Cucumber::Core::Gherkin::Parser do
 
   context 'when the Gherkin produces one pickle' do
     source do
-      feature do
+      feature 'A feature' do
         scenario do
           step 'text'
         end
@@ -108,7 +108,7 @@ describe Cucumber::Core::Gherkin::Parser do
 
   context 'when scenario is inside a rule' do
     source do
-      feature do
+      feature 'A feature' do
         rule do
           scenario name: 'My scenario'
         end
@@ -124,7 +124,7 @@ describe Cucumber::Core::Gherkin::Parser do
 
   context 'when example is inside a rule' do
     source do
-      feature do
+      feature 'A feature' do
         rule do
           example name: 'My example'
         end
@@ -140,7 +140,7 @@ describe Cucumber::Core::Gherkin::Parser do
 
   context 'when there are multiple rules and scenarios or examples' do
     source do
-      feature do
+      feature 'A feature' do
         rule description: 'First rule' do
           scenario name: 'Do not talk about the fight club' do
             step 'step 1'

@@ -10,14 +10,14 @@ describe Cucumber::Core::Compiler do
 
   let(:empty_gherkin_document) do
     gherkin do
-      feature do
+      feature 'A feature' do
         scenario
       end
     end
   end
   let(:single_step_gherkin_document) do
     gherkin do
-      feature do
+      feature 'A feature' do
         scenario do
           step 'passing'
         end
@@ -26,7 +26,7 @@ describe Cucumber::Core::Compiler do
   end
   let(:double_step_gherkin_document) do
     gherkin do
-      feature do
+      feature 'A feature' do
         scenario do
           step 'passing'
           step 'passing'
@@ -36,7 +36,7 @@ describe Cucumber::Core::Compiler do
   end
   let(:background_step_gherkin_document) do
     gherkin do
-      feature do
+      feature 'A feature' do
         background do
           step 'passing'
         end
@@ -105,7 +105,7 @@ describe Cucumber::Core::Compiler do
     let(:gherkin_documents_with_examples) do
       [
         gherkin do
-          feature do
+          feature 'A feature' do
             background do
               step 'passing'
             end
@@ -132,7 +132,7 @@ describe Cucumber::Core::Compiler do
     let(:gherkin_documents_with_examples_and_arguments) do
       [
         gherkin do
-          feature do
+          feature 'A feature' do
             scenario_outline do
               step 'passing <arg1> with <arg2>'
               step 'as well as <arg3>'

@@ -7,10 +7,8 @@ describe Cucumber::Core::Test::Result::Duration do
   subject(:duration) { described_class.new(10) }
 
   describe '#nanoseconds' do
-    before { duration.tap { |duration| @duration = duration.nanoseconds } }
-
     it '#nanoseconds can be accessed in #tap' do
-      expect(@duration).to eq(10)
+      expect(duration.tap(&:nanoseconds).nanoseconds).to eq(10)
     end
   end
 

@@ -43,8 +43,7 @@ module Cucumber
         attributes << :receiver
 
         result = Class.new do
-          attr_reader(*attributes)
-          private(*attributes)
+          private attr_reader(*attributes)
 
           define_method(:initialize) do |*args|
             attributes.zip(args) do |name, value|

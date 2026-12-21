@@ -108,7 +108,7 @@ describe Cucumber::Core::Gherkin::Writer do
     context 'when a comment is provided' do
       let(:expected) do
         <<~FEATURE
-          Feature:
+          Feature: A feature
 
             # wow
             Scenario:
@@ -116,7 +116,7 @@ describe Cucumber::Core::Gherkin::Writer do
       end
       let(:source) do
         gherkin do
-          feature do
+          feature 'A feature' do
             comment 'wow'
             scenario
           end
@@ -131,7 +131,7 @@ describe Cucumber::Core::Gherkin::Writer do
     context 'when a description is provided' do
       let(:expected) do
         <<~FEATURE
-          Feature:
+          Feature: A feature
 
             Scenario:
               This is the description
@@ -141,7 +141,7 @@ describe Cucumber::Core::Gherkin::Writer do
       end
       let(:source) do
         gherkin do
-          feature do
+          feature 'A feature' do
             scenario description: <<~SCENARIO
               This is the description
               which can span
@@ -174,7 +174,7 @@ describe Cucumber::Core::Gherkin::Writer do
       context 'when a docstring is provided' do
         let(:expected) do
           <<~FEATURE
-            Feature:
+            Feature: A feature
 
               Scenario:
                 Given failing
@@ -185,7 +185,7 @@ describe Cucumber::Core::Gherkin::Writer do
         end
         let(:source) do
           gherkin do
-            feature do
+            feature 'A feature' do
               scenario do
                 step 'failing' do
                   doc_string 'some text', 'text/plain'
@@ -205,7 +205,7 @@ describe Cucumber::Core::Gherkin::Writer do
   context 'with a background' do
     let(:expected) do
       <<~FEATURE
-        Feature:
+        Feature: A feature
 
           Background:
             One line,
@@ -214,7 +214,7 @@ describe Cucumber::Core::Gherkin::Writer do
     end
     let(:source) do
       gherkin do
-        feature do
+        feature 'A feature' do
           background description: "One line,\nand two.."
         end
       end
@@ -228,7 +228,7 @@ describe Cucumber::Core::Gherkin::Writer do
   context 'with a scenario outline' do
     let(:expected) do
       <<~FEATURE
-        Feature:
+        Feature: A feature
 
           Scenario Outline:
             Doesn't need to be multi-line.
@@ -236,7 +236,7 @@ describe Cucumber::Core::Gherkin::Writer do
     end
     let(:source) do
       gherkin do
-        feature do
+        feature 'A feature' do
           scenario_outline description: "Doesn't need to be multi-line."
         end
       end
@@ -249,7 +249,7 @@ describe Cucumber::Core::Gherkin::Writer do
     context 'with an examples table' do
       let(:expected) do
         <<~FEATURE
-          Feature:
+          Feature: A feature
 
             Scenario Outline:
 
@@ -259,7 +259,7 @@ describe Cucumber::Core::Gherkin::Writer do
       end
       let(:source) do
         gherkin do
-          feature do
+          feature 'A feature' do
             scenario_outline do
               examples description: "Doesn't need to be multi-line."
             end

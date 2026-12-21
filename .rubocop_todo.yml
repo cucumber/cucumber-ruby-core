@@ -14,12 +14,6 @@
 # TODO: [LH] v18 prep -> 111 files inspected, 227 offenses detected, 16 offenses autocorrectable
 # TODO: [LH] v21 prep -> 111 files inspected, 215 offenses detected, 13 offenses autocorrectable
 
-# Offense count: 1
-# This cop supports safe autocorrection (--autocorrect).
-Lint/RedundantRequireStatement:
-  Exclude:
-    - 'lib/cucumber/core/test/location.rb'
-
 # Offense count: 2
 # Configuration parameters: AllowedMethods, AllowedPatterns, CountRepeatedAttributes.
 Metrics/AbcSize:
@@ -29,11 +23,6 @@ Metrics/AbcSize:
 # Configuration parameters: CountComments, CountAsOne, AllowedMethods, AllowedPatterns.
 Metrics/MethodLength:
   Max: 28
-
-# Offense count: 1
-# Configuration parameters: CountComments, CountAsOne.
-Metrics/ModuleLength:
-  Max: 103
 
 # Offense count: 5
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -46,29 +35,6 @@ RSpec/EmptyExampleGroup:
 # Configuration parameters: CountAsOne.
 RSpec/ExampleLength:
   Max: 11
-
-# Offense count: 1
-# Configuration parameters: AssignmentOnly.
-RSpec/InstanceVariable:
-  Exclude:
-    - 'spec/cucumber/core/test/result/duration_spec.rb'
-
-# Offense count: 1
-# This cop supports safe autocorrection (--autocorrect).
-RSpec/LeadingSubject:
-  Exclude:
-    - 'spec/cucumber/core/test/result/raisable_spec.rb'
-
-# Offense count: 22
-RSpec/MissingExampleGroupArgument:
-  Exclude:
-    - 'spec/cucumber/core/compiler_spec.rb'
-    - 'spec/cucumber/core/filter_spec.rb'
-    - 'spec/cucumber/core/gherkin/parser_spec.rb'
-    - 'spec/cucumber/core/gherkin/writer_spec.rb'
-    - 'spec/cucumber/core/test/case_spec.rb'
-    - 'spec/cucumber/core/test/locations_filter_spec.rb'
-    - 'spec/cucumber/core_spec.rb'
 
 # Offense count: 62
 RSpec/MultipleExpectations:
@@ -96,17 +62,3 @@ RSpec/NoExpectationExample:
     - 'spec/cucumber/core/test/case_spec.rb'
     - 'spec/cucumber/core/test/locations_filter_spec.rb'
     - 'spec/cucumber/core_spec.rb'
-
-# Offense count: 5
-# This cop supports safe autocorrection (--autocorrect).
-RSpec/RedundantPredicateMatcher:
-  Exclude:
-    - 'spec/cucumber/core/test/location_spec.rb'
-
-# Offense count: 1
-# This cop supports unsafe autocorrection (--autocorrect-all).
-# Configuration parameters: EnforcedStyle, AllowModifiersOnSymbols, AllowModifiersOnAttrs, AllowModifiersOnAliasMethod.
-# SupportedStyles: inline, group
-Style/AccessModifierDeclarations:
-  Exclude:
-    - 'lib/cucumber/core/filter.rb'
