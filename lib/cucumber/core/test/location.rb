@@ -17,9 +17,8 @@ module Cucumber
 
         def self.from_source_location(file, line, *_args)
           file = File.expand_path(file)
-          pwd = File.expand_path(Dir.pwd)
-          pwd.force_encoding(file.encoding)
-          if file.index(pwd)
+          pwd = File.expand_path(Dir.pwd).force_encoding(file.encoding)
+          if file.include?(pwd)
             file = file[(pwd.length + 1)..]
           elsif file.match?(/gems\/(.+\.rb)$/)
             file = file.split('gems/').last
@@ -48,11 +47,7 @@ module Cucumber
 
           def line = lines.first
 
-          def match?(other)
-            return false unless other.file == file
-
-            other.include?(lines)
-          end
+          def match?(other) = other.file == file && other.include?(lines)
 
           def to_s = [file, lines.to_s].join(':')
 
@@ -75,7 +70,9 @@ module Cucumber
         Lines = Struct.new(:data) do
           protected :data
 
-          def initialize(raw_data) = super(Array(raw_data).to_set)
+          def initialize(raw_data)
+            super(Array(raw_data).to_set)
+          end
 
           def first = data.first
 
