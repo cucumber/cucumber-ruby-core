@@ -51,23 +51,35 @@ module Cucumber
         end
 
         describe 'path normalization' do
-          it 'removes a leading ./ from the file' do
+          it 'removes a leading ./ from the file of a precise location' do
             expect(described_class.new('./foo.feature', 12).file).to eq('foo.feature')
+          end
+
+          it 'removes a leading ./ from the file of a wildcard location' do
             expect(described_class.new('./foo.feature').file).to eq('foo.feature')
           end
 
-          it 'resolves empty, . and .. segments in the file' do
-            expect(described_class.new('features//other/./../path/to/the.feature').file).to eq('features/path/to/the.feature')
+          it 'leaves a file starting with ../ alone' do
+            expect(described_class.new('../foo.feature', 12).file).to eq('../foo.feature')
           end
 
-          it 'leaves an already normalized path alone' do
-            expect(described_class.new('../foo.feature').file).to eq('../foo.feature')
-            expect(described_class.new('/path/to/foo.feature').file).to eq('/path/to/foo.feature')
+          it 'leaves an absolute file alone' do
+            expect(described_class.new('/path/to/foo.feature', 12).file).to eq('/path/to/foo.feature')
           end
 
-          it 'treats locations for the same file as equal and matching' do
+          it 'leaves empty, . and .. segments after the first segment alone' do
+            expect(described_class.new('features//other/./../path/to/the.feature').file).to eq('features//other/./../path/to/the.feature')
+          end
+
+          it 'treats precise locations for the same file as equal' do
             expect(described_class.new('./foo.feature', 12)).to eq(described_class.new('foo.feature', 12))
+          end
+
+          it 'matches a precise location with a leading ./ against a wildcard for the same file' do
             expect(described_class.new('./foo.feature', 12)).to be_match(described_class.new('foo.feature'))
+          end
+
+          it 'matches a wildcard with a leading ./ against a precise location for the same file' do
             expect(described_class.new('./foo.feature')).to be_match(described_class.new('foo.feature', 12))
           end
         end

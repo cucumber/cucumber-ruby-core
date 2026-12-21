@@ -14,8 +14,8 @@ Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blo
 See upgrading notes for [21.0.0.md](upgrading_notes/21.0.0.md#upgrading-to-cucumber-core-2100), for full changes
 
 ### Fixed
-- `Cucumber::Core::Test::Location` now normalizes the file path it is given, so locations that refer to the same file with
-different paths (e.g. `./features/x.feature` and `features/x.feature`) are matched by `LocationsFilter`
+- `Cucumber::Core::Test::Location` now normalizes file paths that start with `.` or `..` (e.g. `./features/x.feature` becomes
+`features/x.feature`), so locations that refer to the same file with different paths are matched by `LocationsFilter`
 
 ## [20.1.0] - 2026-11-02
 ### Added

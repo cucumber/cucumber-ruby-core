@@ -9,10 +9,6 @@ module Cucumber
       class IncompatibleLocations < StandardError; end
 
       module Location
-        # A path with an empty, `.` or `..` segment: the only kind of path `Pathname#cleanpath` changes
-        UNNORMALIZED_PATH = /[\/\\]{2}|[\/\\]\z|(?:\A|[\/\\])\.\.?(?:[\/\\]|\z)/
-        private_constant :UNNORMALIZED_PATH
-
         def self.of_caller(additional_depth = 0)
           from_file_colon_line(*caller[1 + additional_depth])
         end
@@ -46,9 +42,10 @@ module Cucumber
         # Locations are compared by their file as a string (see `match?` and `LocationsFilter`),
         # so paths that point at the same file have to be stored in the same form:
         # `./features/x.feature` and `features/x.feature` both become `features/x.feature`.
-        # The cleanup is purely lexical: relative paths stay relative and symlinks are not resolved.
+        # Only paths that start with `.` or `..` are cleaned up, and only lexically:
+        # relative paths stay relative and symlinks are not resolved.
         def self.normalize_path(file)
-          return file unless file.is_a?(String) && UNNORMALIZED_PATH.match?(file)
+          return file unless file.is_a?(String) && file.start_with?('.', '..')
 
           Pathname.new(file).cleanpath.to_s
         end
