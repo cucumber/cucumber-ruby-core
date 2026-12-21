@@ -24,16 +24,16 @@ Gem::Specification.new do |s|
     'funding_uri' => 'https://opencollective.com/cucumber'
   }
 
-  s.add_dependency 'cucumber-gherkin', '> 36', '< 50'
-  s.add_dependency 'cucumber-messages', '> 31', '< 40'
-  s.add_dependency 'cucumber-tag-expressions', '> 6', '< 12'
+  s.add_dependency 'cucumber-gherkin', '> 36', '< 44'
+  s.add_dependency 'cucumber-messages', '> 31', '< 37'
+  s.add_dependency 'cucumber-tag-expressions', '> 6', '< 13'
 
-  s.add_development_dependency 'rake', '> 13.2', '< 14'
-  s.add_development_dependency 'rspec', '> 3.12', '< 4'
-  s.add_development_dependency 'rubocop', '> 1.92', '< 2'
-  s.add_development_dependency 'rubocop-packaging', '> 0.5', '< 1'
-  s.add_development_dependency 'rubocop-rake', '> 0.6', '< 1'
-  s.add_development_dependency 'rubocop-rspec', '> 3.10', '< 4'
+  s.add_development_dependency 'rake', '~> 13.3'
+  s.add_development_dependency 'rspec', '~> 3.13'
+  s.add_development_dependency 'rubocop', '~> 1.93.0'
+  s.add_development_dependency 'rubocop-packaging', '~> 0.6.0'
+  s.add_development_dependency 'rubocop-rake', '~> 0.7.1'
+  s.add_development_dependency 'rubocop-rspec', '~> 3.11.0'
 
   s.files            = Dir['CHANGELOG.md', 'README.md', 'LICENSE', 'lib/**/*']
   s.rdoc_options     = ['--charset=UTF-8']
