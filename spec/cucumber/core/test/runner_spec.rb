@@ -11,7 +11,7 @@ require 'support/duration_matcher'
 describe Cucumber::Core::Test::Runner do
   include_context 'with different types of test steps'
 
-  let(:test_case)        { Cucumber::Core::Test::Case.new(double, double, test_steps, double, double, double, double) }
+  let(:test_case)        { Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: test_steps, location: double, parent_locations: double, tags: double, language: double) }
   let(:runner)           { described_class.new(event_bus) }
   let(:event_bus)        { double.as_null_object }
 
@@ -410,8 +410,8 @@ describe Cucumber::Core::Test::Runner do
   end
 
   context 'with multiple test cases' do
-    let(:first_test_case) { Cucumber::Core::Test::Case.new(double, double, [failing_step], double, double, double, double) }
-    let(:last_test_case)  { Cucumber::Core::Test::Case.new(double, double, [passing_step], double, double, double, double) }
+    let(:first_test_case) { Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [failing_step], location: double, parent_locations: double, tags: double, language: double) }
+    let(:last_test_case)  { Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double) }
     let(:test_cases)      { [first_test_case, last_test_case] }
 
     it 'reports the results correctly for test cases after a failing test case' do
@@ -450,7 +450,8 @@ describe Cucumber::Core::Test::Runner do
     end
 
     it "passes normally when around hooks don't fail" do
-      test_case = Cucumber::Core::Test::Case.new(double, double, [passing_step], double, double, double, double, [passing_around_hook])
+      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
+                                                 around_hooks: [passing_around_hook])
       allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
         expect(result).to be_passed
       end
@@ -459,7 +460,8 @@ describe Cucumber::Core::Test::Runner do
 
     it 'gets a failed result if the Around hook fails before the test case is run' do
       around_hook = Cucumber::Core::Test::AroundHook.new { |_block| raise StandardError }
-      test_case = Cucumber::Core::Test::Case.new(double, double, [passing_step], double, double, double, double, [around_hook])
+      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
+                                                 around_hooks: [around_hook])
       allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
         expect(result).to be_failed
       end
@@ -468,7 +470,8 @@ describe Cucumber::Core::Test::Runner do
 
     it 'returns the exception object if the Around hook fails before the test case is run' do
       around_hook = Cucumber::Core::Test::AroundHook.new { |_block| raise StandardError }
-      test_case = Cucumber::Core::Test::Case.new(double, double, [passing_step], double, double, double, double, [around_hook])
+      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
+                                                 around_hooks: [around_hook])
       allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
         expect(result.exception).to be_a StandardError
       end
@@ -476,7 +479,8 @@ describe Cucumber::Core::Test::Runner do
     end
 
     it 'gets a failed result if the Around hook fails after the test case is run' do
-      test_case = Cucumber::Core::Test::Case.new(double, double, [passing_step], double, double, double, double, [failing_around_hook])
+      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
+                                                 around_hooks: [failing_around_hook])
       allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
         expect(result).to be_failed
       end
@@ -484,7 +488,8 @@ describe Cucumber::Core::Test::Runner do
     end
 
     it 'returns the exception object if the Around hook fails after the test case is run' do
-      test_case = Cucumber::Core::Test::Case.new(double, double, [passing_step], double, double, double, double, [failing_around_hook])
+      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
+                                                 around_hooks: [failing_around_hook])
       allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
         expect(result.exception).to be_a(StandardError)
       end
@@ -492,7 +497,8 @@ describe Cucumber::Core::Test::Runner do
     end
 
     it 'gets a failed result when a step fails if the around hook works' do
-      test_case = Cucumber::Core::Test::Case.new(double, double, [failing_step], double, double, double, double, [passing_around_hook])
+      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [failing_step], location: double, parent_locations: double, tags: double, language: double,
+                                                 around_hooks: [passing_around_hook])
       allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
         expect(result).to be_failed
       end
@@ -500,7 +506,8 @@ describe Cucumber::Core::Test::Runner do
     end
 
     it 'returns an exception object when a step fails if the around hook works' do
-      test_case = Cucumber::Core::Test::Case.new(double, double, [failing_step], double, double, double, double, [passing_around_hook])
+      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [failing_step], location: double, parent_locations: double, tags: double, language: double,
+                                                 around_hooks: [passing_around_hook])
       allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
         expect(result.exception).to be_a(StandardError)
       end
@@ -508,7 +515,8 @@ describe Cucumber::Core::Test::Runner do
     end
 
     it 'sends after_test_step for a step interrupted by (a timeout in) the around hook' do
-      test_case = Cucumber::Core::Test::Case.new(double, double, [], double, double, double, double, [failing_around_hook])
+      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [], location: double, parent_locations: double, tags: double, language: double,
+                                                 around_hooks: [failing_around_hook])
       allow(runner).to receive(:running_test_step).and_return(passing_step)
       allow(event_bus).to receive(:test_step_finished).with(passing_step, anything) do |_reported_test_case, result|
         expect(result).to be_failed
