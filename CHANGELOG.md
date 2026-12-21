@@ -15,6 +15,7 @@ See upgrading notes for [21.0.0.md](upgrading_notes/21.0.0.md#upgrading-to-cucum
 - **BREAKING CHANGE:** `Cucumber::Core::Test::Case.new` now takes keyword arguments (`id:`, `name:`, `test_steps:`,
 `location:`, `parent_locations:`, `tags:`, `language:`, `around_hooks:`), instead of positional ones
 - Permit much higher bounds for most of the cucumber dependencies (Gherkin, Messages, Tag Expressions)
+- Performed an AI sweep of rubocop offenses across the entire repo
 
 ## [20.1.0] - 2026-11-02
 ### Added
