@@ -41,13 +41,13 @@ module Cucumber
 
         # Locations are compared by their file as a string (see `match?` and `LocationsFilter`),
         # so paths that point at the same file have to be stored in the same form:
-        # `./features/x.feature` and `features/x.feature` both become `features/x.feature`.
-        # Only paths that start with `.` or `..` are cleaned up, and only lexically:
-        # relative paths stay relative and symlinks are not resolved.
+        # `./features/x.feature`, `features//x.feature` and `features/x.feature` all become `features/x.feature`.
+        # The path is only cleaned up lexically, without touching the filesystem: it stays relative or absolute
+        # as it was, `..` segments are kept because they may point through a symlink, and symlinks are not resolved.
         def self.normalize_path(file)
-          return file unless file.is_a?(String) && file.start_with?('.')
+          return file unless file.is_a?(String) && !file.empty?
 
-          Pathname.new(file).cleanpath.to_s
+          Pathname.new(file).cleanpath(true).to_s
         end
         private_class_method :normalize_path
 

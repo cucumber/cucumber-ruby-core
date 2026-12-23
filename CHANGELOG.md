@@ -14,8 +14,9 @@ Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blo
 See upgrading notes for [21.0.0.md](upgrading_notes/21.0.0.md#upgrading-to-cucumber-core-2100), for full changes
 
 ### Fixed
-- `Cucumber::Core::Test::Location` now normalizes file paths that start with `.` or `..` (e.g. `./features/x.feature` becomes
-`features/x.feature`), so locations that refer to the same file with different paths are matched by `LocationsFilter`
+- `Cucumber::Core::Test::Location` now normalizes file paths by removing redundant separators and `.` segments, so
+`./features/x.feature` and `features//x.feature` both become `features/x.feature` and are matched by `LocationsFilter`.
+`..` segments are kept, as they may point through a symlink
 ([#357](https://github.com/cucumber/cucumber-ruby-core/pull/357))
 
 ## [20.1.0] - 2026-11-02

@@ -104,13 +104,7 @@ describe Cucumber::Core::Test::LocationsFilter do
     it 'matches a wildcard filter location with a leading ./ to all test cases in the file' do
       filter = described_class.new([to_location("./#{file}")])
       compile([doc], receiver, [filter])
-      expect(receiver.test_case_locations).to eq(
-        [
-          to_location(file, 5), to_location(file, 10), to_location(file, 14), to_location(file, 17),
-          to_location(file, 23), to_location(file, 33), to_location(file, 36), to_location(file, 40),
-          to_location(file, 43)
-        ]
-      )
+      expect(receiver.test_case_locations).to eq([5, 10, 14, 17, 23, 33, 36, 40, 43].map { |line| to_location(file, line) })
     end
 
     it 'matches a filter location to test cases in a document whose uri has a leading ./' do
