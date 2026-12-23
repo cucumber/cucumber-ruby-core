@@ -16,6 +16,7 @@ See upgrading notes for [21.0.0.md](upgrading_notes/21.0.0.md#upgrading-to-cucum
 ### Fixed
 - `Cucumber::Core::Test::Location` now normalizes file paths that start with `.` or `..` (e.g. `./features/x.feature` becomes
 `features/x.feature`), so locations that refer to the same file with different paths are matched by `LocationsFilter`
+([#357](https://github.com/cucumber/cucumber-ruby-core/pull/357))
 
 ## [20.1.0] - 2026-11-02
 ### Added

@@ -9,49 +9,47 @@ module Cucumber
       class IncompatibleLocations < StandardError; end
 
       module Location
-        class << self
-          def of_caller(additional_depth = 0)
-            from_file_colon_line(*caller[1 + additional_depth])
-          end
-
-          def from_file_colon_line(file_colon_line)
-            file, raw_line = file_colon_line.match(/(.*):(\d+)/)[1..2]
-            from_source_location(file, raw_line.to_i)
-          end
-
-          def from_source_location(file, line, *_args)
-            file = File.expand_path(file)
-            pwd = File.expand_path(Dir.pwd)
-            pwd.force_encoding(file.encoding)
-            if file.index(pwd)
-              file = file[(pwd.length + 1)..]
-            elsif file.match?(/gems\/(.+\.rb)$/)
-              file = file.split('gems/').last
-            end
-            new(file, line)
-          end
-
-          def new(file, raw_lines = nil)
-            file = normalize_path(file)
-            if raw_lines
-              Precise.new(file, Lines.new(raw_lines))
-            else
-              Wildcard.new(file)
-            end
-          end
-
-          # Locations are compared by their file as a string (see `match?` and `LocationsFilter`),
-          # so paths that point at the same file have to be stored in the same form:
-          # `./features/x.feature` and `features/x.feature` both become `features/x.feature`.
-          # Only paths that start with `.` or `..` are cleaned up, and only lexically:
-          # relative paths stay relative and symlinks are not resolved.
-          def normalize_path(file)
-            return file unless file.is_a?(String) && file.start_with?('.', '..')
-
-            Pathname.new(file).cleanpath.to_s
-          end
-          private :normalize_path
+        def self.of_caller(additional_depth = 0)
+          from_file_colon_line(*caller[1 + additional_depth])
         end
+
+        def self.from_file_colon_line(file_colon_line)
+          file, raw_line = file_colon_line.match(/(.*):(\d+)/)[1..2]
+          from_source_location(file, raw_line.to_i)
+        end
+
+        def self.from_source_location(file, line, *_args)
+          file = File.expand_path(file)
+          pwd = File.expand_path(Dir.pwd)
+          pwd.force_encoding(file.encoding)
+          if file.index(pwd)
+            file = file[(pwd.length + 1)..]
+          elsif file.match?(/gems\/(.+\.rb)$/)
+            file = file.split('gems/').last
+          end
+          new(file, line)
+        end
+
+        def self.new(file, raw_lines = nil)
+          file = normalize_path(file)
+          if raw_lines
+            Precise.new(file, Lines.new(raw_lines))
+          else
+            Wildcard.new(file)
+          end
+        end
+
+        # Locations are compared by their file as a string (see `match?` and `LocationsFilter`),
+        # so paths that point at the same file have to be stored in the same form:
+        # `./features/x.feature` and `features/x.feature` both become `features/x.feature`.
+        # Only paths that start with `.` or `..` are cleaned up, and only lexically:
+        # relative paths stay relative and symlinks are not resolved.
+        def self.normalize_path(file)
+          return file unless file.is_a?(String) && file.start_with?('.')
+
+          Pathname.new(file).cleanpath.to_s
+        end
+        private_class_method :normalize_path
 
         Wildcard = Struct.new(:file) do
           def to_s

@@ -50,40 +50,6 @@ module Cucumber
           end
         end
 
-        describe 'path normalization' do
-          it 'removes a leading ./ from the file of a precise location' do
-            expect(described_class.new('./foo.feature', 12).file).to eq('foo.feature')
-          end
-
-          it 'removes a leading ./ from the file of a wildcard location' do
-            expect(described_class.new('./foo.feature').file).to eq('foo.feature')
-          end
-
-          it 'leaves a file starting with ../ alone' do
-            expect(described_class.new('../foo.feature', 12).file).to eq('../foo.feature')
-          end
-
-          it 'leaves an absolute file alone' do
-            expect(described_class.new('/path/to/foo.feature', 12).file).to eq('/path/to/foo.feature')
-          end
-
-          it 'leaves empty, . and .. segments after the first segment alone' do
-            expect(described_class.new('features//other/./../path/to/the.feature').file).to eq('features//other/./../path/to/the.feature')
-          end
-
-          it 'treats precise locations for the same file as equal' do
-            expect(described_class.new('./foo.feature', 12)).to eq(described_class.new('foo.feature', 12))
-          end
-
-          it 'matches a precise location with a leading ./ against a wildcard for the same file' do
-            expect(described_class.new('./foo.feature', 12)).to be_match(described_class.new('foo.feature'))
-          end
-
-          it 'matches a wildcard with a leading ./ against a precise location for the same file' do
-            expect(described_class.new('./foo.feature')).to be_match(described_class.new('foo.feature', 12))
-          end
-        end
-
         describe '#match?' do
           let(:matching) { described_class.new(file, line) }
           let(:same_file_other_line) { described_class.new(file, double) }
@@ -163,6 +129,42 @@ module Cucumber
           end
         end
       end
+    end
+  end
+end
+
+describe Cucumber::Core::Test::Location do
+  describe 'path normalization' do
+    it 'removes a leading ./ from the file of a precise location' do
+      expect(described_class.new('./foo.feature', 12).file).to eq('foo.feature')
+    end
+
+    it 'removes a leading ./ from the file of a wildcard location' do
+      expect(described_class.new('./foo.feature').file).to eq('foo.feature')
+    end
+
+    it 'leaves a file starting with ../ alone' do
+      expect(described_class.new('../foo.feature', 12).file).to eq('../foo.feature')
+    end
+
+    it 'leaves an absolute file alone' do
+      expect(described_class.new('/path/to/foo.feature', 12).file).to eq('/path/to/foo.feature')
+    end
+
+    it 'leaves empty, . and .. segments after the first segment alone' do
+      expect(described_class.new('features//other/./../path/to/the.feature').file).to eq('features//other/./../path/to/the.feature')
+    end
+
+    it 'treats precise locations for the same file as equal' do
+      expect(described_class.new('./foo.feature', 12)).to eq(described_class.new('foo.feature', 12))
+    end
+
+    it 'matches a precise location with a leading ./ against a wildcard for the same file' do
+      expect(described_class.new('./foo.feature', 12)).to be_match(described_class.new('foo.feature'))
+    end
+
+    it 'matches a wildcard with a leading ./ against a precise location for the same file' do
+      expect(described_class.new('./foo.feature')).to be_match(described_class.new('foo.feature', 12))
     end
   end
 end
