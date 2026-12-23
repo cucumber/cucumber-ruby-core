@@ -9,6 +9,8 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blob/master/CONTRIBUTING.md) for more info on how to contribute to Cucumber.
 
 ## [Unreleased]
+
+## [21.0.0] - 2026-12-23
 ### Changed
 - **BREAKING CHANGE:** Completely rewrites the contract about the shape / content of each type of result message.
 See upgrading notes for [21.0.0.md](upgrading_notes/21.0.0.md#upgrading-to-cucumber-core-2100), for full changes
@@ -189,7 +191,8 @@ See upgrading notes for [13.0.0.md](upgrading_notes/13.0.0.md#upgrading-to-cucum
 ### Changed
 - Updated `cucumber-gherkin` and `cucumber-messages`
 
-[Unreleased]: https://github.com/cucumber/cucumber-ruby-core/compare/v20.1.0...HEAD
+[Unreleased]: https://github.com/cucumber/cucumber-ruby-core/compare/v21.0.0...HEAD
+[21.0.0]: https://github.com/cucumber/cucumber-ruby-core/compare/v20.1.0...v21.0.0
 [20.1.0]: https://github.com/cucumber/cucumber-ruby-core/compare/v20.0.0...v20.1.0
 [20.0.0]: https://github.com/cucumber/cucumber-ruby-core/compare/v19.0.0...v20.0.0
 [19.0.0]: https://github.com/cucumber/cucumber-ruby-core/compare/v18.0.0...v19.0.0
