@@ -24,7 +24,7 @@ module Cucumber
             Cucumber::Messages::TestStepResult.new(
               status: status,
               duration: duration.to_message_duration,
-              message: message,
+              message: "#{exception_sub_message.type}: #{exception_sub_message.message}\n#{exception_sub_message.stack_trace}",
               exception: exception_sub_message
             )
           end
