@@ -27,7 +27,7 @@ Metrics/MethodLength:
 RSpec/ExampleLength:
   Max: 11
 
-# Offense count: 40
+# Offense count: 21
 RSpec/MultipleExpectations:
   Max: 5
 
