@@ -26,6 +26,7 @@ module Cucumber
         class TestCases
           attr_reader :test_cases_by_tag_name
           private :test_cases_by_tag_name
+
           def initialize
             @test_cases_by_tag_name = Hash.new { [] }
           end

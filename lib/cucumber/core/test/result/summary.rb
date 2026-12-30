@@ -39,10 +39,7 @@ module Cucumber
           end
 
           def ok?
-            TYPES.each do |type|
-              return false if get_total(type).positive? && !with_type(type).ok?
-            end
-            true
+            TYPES.all? { |type| !get_total(type).positive? || with_type(type).ok? }
           end
 
           def exception(exception)
