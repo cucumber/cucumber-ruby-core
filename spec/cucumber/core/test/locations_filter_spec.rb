@@ -79,12 +79,17 @@ describe Cucumber::Core::Test::LocationsFilter do
     FEATURE
   end
 
-  def to_location(file, line = nil)
-    Cucumber::Core::Test::Location.new(file, line)
+  def filtered_locations(locations)
+    compile([doc], receiver, [described_class.new(locations)])
+    receiver.test_case_locations
   end
 
   def test_case_named(name)
     test_cases.detect { |tc| tc.name == name }
+  end
+
+  def to_location(file, line = nil)
+    Cucumber::Core::Test::Location.new(file, line)
   end
 
   it 'filters by the given locations' do
@@ -118,30 +123,22 @@ describe Cucumber::Core::Test::LocationsFilter do
     context 'with a scenario' do
       it 'matches the feature keyword location to all scenarios' do
         locations = [to_location(file, 1)]
-        filter = described_class.new(locations)
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq(test_cases.map(&:location))
+        expect(filtered_locations(locations)).to eq(test_cases.map(&:location))
       end
 
       it 'matches the feature background keyword location to all scenarios' do
         locations = [to_location(file, 2)]
-        filter = described_class.new(locations)
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq(test_cases.map(&:location))
+        expect(filtered_locations(locations)).to eq(test_cases.map(&:location))
       end
 
       it 'matches a feature background step keyword location to all scenarios' do
         locations = [to_location(file, 3)]
-        filter = described_class.new(locations)
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq(test_cases.map(&:location))
+        expect(filtered_locations(locations)).to eq(test_cases.map(&:location))
       end
 
       it 'matches a rule keyword location (containing a background), to all of the scenarios contained in the rule' do
         locations = [to_location(file, 29)]
-        filter = described_class.new(locations)
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq(
+        expect(filtered_locations(locations)).to eq(
           [
             test_case_named('with a rule and background').location,
             test_case_named('another with a rule and background').location
@@ -151,9 +148,7 @@ describe Cucumber::Core::Test::LocationsFilter do
 
       it 'matches a rule background keyword location to all of the scenarios contained in the rule' do
         locations = [to_location(file, 30)]
-        filter = described_class.new(locations)
-        compile [doc], receiver, [filter]
-        expect(receiver.test_case_locations).to eq(
+        expect(filtered_locations(locations)).to eq(
           [
             test_case_named('with a rule and background').location,
             test_case_named('another with a rule and background').location
@@ -163,9 +158,7 @@ describe Cucumber::Core::Test::LocationsFilter do
 
       it 'matches a rule background step keyword location to all of the scenarios contained in the rule' do
         locations = [to_location(file, 31)]
-        filter = described_class.new(locations)
-        compile [doc], receiver, [filter]
-        expect(receiver.test_case_locations).to eq(
+        expect(filtered_locations(locations)).to eq(
           [
             test_case_named('with a rule and background').location,
             test_case_named('another with a rule and background').location
@@ -175,9 +168,7 @@ describe Cucumber::Core::Test::LocationsFilter do
 
       it 'matches a rule keyword location (without a background), to all of the scenarios contained in the rule' do
         locations = [to_location(file, 39)]
-        filter = described_class.new(locations)
-        compile [doc], receiver, [filter]
-        expect(receiver.test_case_locations).to eq(
+        expect(filtered_locations(locations)).to eq(
           [
             test_case_named('with a rule and no background').location,
             test_case_named('another with a rule and no background').location
@@ -187,16 +178,12 @@ describe Cucumber::Core::Test::LocationsFilter do
 
       it 'matches a scenario location to the scenario' do
         location = test_case_named('two').location
-        filter = described_class.new([location])
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq([test_case_named('two').location])
+        expect(filtered_locations([location])).to eq([location])
       end
 
       it 'matches multiple locations, ignoring whitespace locations' do
         locations = [to_location(file, 5), to_location(file, 10), to_location(file, 7)]
-        filter = described_class.new(locations)
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq(
+        expect(filtered_locations(locations)).to eq(
           [
             test_case_named('one').location,
             test_case_named('two').location
@@ -206,30 +193,22 @@ describe Cucumber::Core::Test::LocationsFilter do
 
       it 'matches the first scenario step location to the scenario' do
         locations = [to_location(file, 11)]
-        filter = described_class.new(locations)
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq([test_case_named('two').location])
+        expect(filtered_locations(locations)).to eq([test_case_named('two').location])
       end
 
       it 'matches the last scenario step location to the scenario' do
         locations = [to_location(file, 12)]
-        filter = described_class.new(locations)
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq([test_case_named('two').location])
+        expect(filtered_locations(locations)).to eq([test_case_named('two').location])
       end
 
       it "matches a scenario's tag location to the scenario" do
         locations = [to_location(file, 9)]
-        filter = described_class.new(locations)
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq([test_case_named('two').location])
+        expect(filtered_locations(locations)).to eq([test_case_named('two').location])
       end
 
       it 'does not match a whitespace location to any scenarios' do
         locations = [to_location(file, 13)]
-        filter = described_class.new(locations)
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq([])
+        expect(filtered_locations(locations)).to eq([])
       end
     end
 
@@ -275,9 +254,7 @@ describe Cucumber::Core::Test::LocationsFilter do
       end
 
       it 'matches a location at the end of the table' do
-        filter = described_class.new([to_location(file, 25)])
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq([test_case_named('with a table').location])
+        expect(filtered_locations([to_location(file, 25)])).to eq([test_case_named('with a table').location])
       end
     end
 
@@ -286,9 +263,8 @@ describe Cucumber::Core::Test::LocationsFilter do
         location_tc_two = test_case_named('two').location
         location_tc_one = test_case_named('one').location
         location_last_step_tc_two = to_location(file, 12)
-        filter = described_class.new([location_tc_two, location_tc_one, location_last_step_tc_two])
-        compile([doc], receiver, [filter])
-        expect(receiver.test_case_locations).to eq([test_case_named('two').location, test_case_named('one').location])
+        locations = [location_tc_two, location_tc_one, location_last_step_tc_two]
+        expect(filtered_locations(locations)).to eq([test_case_named('two').location, test_case_named('one').location])
       end
     end
 

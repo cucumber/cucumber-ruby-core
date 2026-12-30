@@ -449,6 +449,12 @@ describe Cucumber::Core::Test::Runner do
       end
     end
 
+    let(:early_failing_around_hook) { Cucumber::Core::Test::AroundHook.new { |_block| raise StandardError } }
+    let(:early_failing_test_case) do
+      Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
+                                     around_hooks: [early_failing_around_hook])
+    end
+
     it "passes normally when around hooks don't fail" do
       test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
                                                  around_hooks: [passing_around_hook])
@@ -459,23 +465,17 @@ describe Cucumber::Core::Test::Runner do
     end
 
     it 'gets a failed result if the Around hook fails before the test case is run' do
-      around_hook = Cucumber::Core::Test::AroundHook.new { |_block| raise StandardError }
-      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
-                                                 around_hooks: [around_hook])
-      allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
+      allow(event_bus).to receive(:test_case_finished).with(early_failing_test_case, anything) do |_reported_test_case, result|
         expect(result).to be_failed
       end
-      test_case.describe_to(runner)
+      early_failing_test_case.describe_to(runner)
     end
 
     it 'returns the exception object if the Around hook fails before the test case is run' do
-      around_hook = Cucumber::Core::Test::AroundHook.new { |_block| raise StandardError }
-      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
-                                                 around_hooks: [around_hook])
-      allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
+      allow(event_bus).to receive(:test_case_finished).with(early_failing_test_case, anything) do |_reported_test_case, result|
         expect(result.exception).to be_a StandardError
       end
-      test_case.describe_to(runner)
+      early_failing_test_case.describe_to(runner)
     end
 
     it 'gets a failed result if the Around hook fails after the test case is run' do

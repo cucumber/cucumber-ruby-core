@@ -28,7 +28,7 @@ RSpec/EmptyExampleGroup:
     - 'spec/cucumber/core/compiler_spec.rb'
     - 'spec/cucumber/core/gherkin/writer_spec.rb'
 
-# Offense count: 22
+# Offense count: 13
 # Configuration parameters: CountAsOne.
 RSpec/ExampleLength:
   Max: 11
