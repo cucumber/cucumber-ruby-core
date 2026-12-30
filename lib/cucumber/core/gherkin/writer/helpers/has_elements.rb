@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative 'accepts_comments'
+
 module Cucumber
   module Core
     module Gherkin
