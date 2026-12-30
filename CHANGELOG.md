@@ -9,6 +9,8 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blob/master/CONTRIBUTING.md) for more info on how to contribute to Cucumber.
 
 ## [Unreleased]
+### Fixed
+- Exception `stack_trace` on result messages now starts with `Type: message`, and `type` is always a string
 
 ## [21.0.0] - 2026-12-23
 ### Changed

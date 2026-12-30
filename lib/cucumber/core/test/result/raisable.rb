@@ -55,10 +55,14 @@ module Cucumber
 
           def exception_sub_message
             Cucumber::Messages::Exception.new(
-              type: self.class,
+              type: self.class.to_s,
               message: message,
-              stack_trace: backtrace&.join("\n")
+              stack_trace: stack_trace
             )
+          end
+
+          def stack_trace
+            ["#{self.class}: #{message}", *backtrace].join("\n")
           end
         end
       end
