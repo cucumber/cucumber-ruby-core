@@ -33,7 +33,7 @@ RSpec/EmptyExampleGroup:
 RSpec/ExampleLength:
   Max: 11
 
-# Offense count: 61
+# Offense count: 36
 RSpec/MultipleExpectations:
   Max: 5
 

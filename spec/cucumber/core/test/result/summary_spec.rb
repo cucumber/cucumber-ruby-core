@@ -17,33 +17,25 @@ describe Cucumber::Core::Test::Result::Summary do
   it 'counts failed results' do
     failed.describe_to(summary)
 
-    expect(summary.total_failed).to eq(1)
-    expect(summary.total(:failed)).to eq(1)
-    expect(summary.total).to eq(1)
+    expect([summary.total_failed, summary.total(:failed), summary.total]).to eq([1, 1, 1])
   end
 
   it 'counts passed results' do
     passed.describe_to(summary)
 
-    expect(summary.total_passed).to eq(1)
-    expect(summary.total(:passed)).to eq(1)
-    expect(summary.total).to eq(1)
+    expect([summary.total_passed, summary.total(:passed), summary.total]).to eq([1, 1, 1])
   end
 
   it 'counts skipped results' do
     skipped.describe_to(summary)
 
-    expect(summary.total_skipped).to eq(1)
-    expect(summary.total(:skipped)).to eq(1)
-    expect(summary.total).to eq(1)
+    expect([summary.total_skipped, summary.total(:skipped), summary.total]).to eq([1, 1, 1])
   end
 
   it 'counts undefined results' do
     undefined.describe_to(summary)
 
-    expect(summary.total_undefined).to eq(1)
-    expect(summary.total(:undefined)).to eq(1)
-    expect(summary.total).to eq(1)
+    expect([summary.total_undefined, summary.total(:undefined), summary.total]).to eq([1, 1, 1])
   end
 
   it 'counts arbitrary raisable results' do
@@ -55,16 +47,11 @@ describe Cucumber::Core::Test::Result::Summary do
 
     flickering.new.describe_to(summary)
 
-    expect(summary.total_flickering).to eq(1)
-    expect(summary.total(:flickering)).to eq(1)
-    expect(summary.total).to eq(1)
+    expect([summary.total_flickering, summary.total(:flickering), summary.total]).to eq([1, 1, 1])
   end
 
   it 'returns zero for a status where no messages have been received' do
-    expect(summary.total_passed).to eq(0)
-    expect(summary.total(:passed)).to eq(0)
-    expect(summary.total_ponies).to eq(0)
-    expect(summary.total(:ponies)).to eq(0)
+    expect([summary.total_passed, summary.total(:passed), summary.total_ponies, summary.total(:ponies)]).to eq([0, 0, 0, 0])
   end
 
   it "doesn't count unknown results" do
@@ -76,18 +63,13 @@ describe Cucumber::Core::Test::Result::Summary do
   it 'counts combinations' do
     [passed, passed, failed, skipped, undefined].each { |result| result.describe_to(summary) }
 
-    expect(summary.total).to eq(5)
-    expect(summary.total_passed).to eq(2)
-    expect(summary.total_failed).to eq(1)
-    expect(summary.total_skipped).to eq(1)
-    expect(summary.total_undefined).to eq(1)
+    expect([summary.total, summary.total_passed, summary.total_failed, summary.total_skipped, summary.total_undefined]).to eq([5, 2, 1, 1, 1])
   end
 
   it 'records durations' do
     [passed, failed].each { |result| result.describe_to(summary) }
 
-    expect(summary.durations[0]).to be_duration(11)
-    expect(summary.durations[1]).to be_duration(10)
+    expect(summary.durations).to match([be_duration(11), be_duration(10)])
   end
 
   it 'records exceptions' do

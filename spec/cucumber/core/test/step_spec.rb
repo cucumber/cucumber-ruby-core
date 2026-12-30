@@ -51,8 +51,7 @@ describe Cucumber::Core::Test::Step do
         test_step = described_class.new(id, text, location).with_action { raise exception }
         result = test_step.execute
 
-        expect(result).to be_failed
-        expect(result.exception).to eq exception
+        expect(result).to be_failed.and have_attributes(exception: exception)
       end
     end
 

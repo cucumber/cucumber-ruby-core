@@ -20,36 +20,31 @@ describe Cucumber::Core::Report::Summary do
     it 'counts passed test cases' do
       event_bus.test_case_finished(test_case, passed_result)
 
-      expect(summary.test_cases.total(:passed)).to eq(1)
-      expect(summary.test_cases.total).to eq(1)
+      expect([summary.test_cases.total(:passed), summary.test_cases.total]).to eq([1, 1])
     end
 
     it 'counts failed test cases' do
       event_bus.test_case_finished(test_case, failed_result)
 
-      expect(summary.test_cases.total(:failed)).to eq(1)
-      expect(summary.test_cases.total).to eq(1)
+      expect([summary.test_cases.total(:failed), summary.test_cases.total]).to eq([1, 1])
     end
 
     it 'counts pending test cases' do
       event_bus.test_case_finished(test_case, pending_result)
 
-      expect(summary.test_cases.total(:pending)).to eq(1)
-      expect(summary.test_cases.total).to eq(1)
+      expect([summary.test_cases.total(:pending), summary.test_cases.total]).to eq([1, 1])
     end
 
     it 'counts skipped test cases' do
       event_bus.test_case_finished(test_case, skipped_result)
 
-      expect(summary.test_cases.total(:skipped)).to eq(1)
-      expect(summary.test_cases.total).to eq(1)
+      expect([summary.test_cases.total(:skipped), summary.test_cases.total]).to eq([1, 1])
     end
 
     it 'counts undefined test cases' do
       event_bus.test_case_finished(test_case, undefined_result)
 
-      expect(summary.test_cases.total(:undefined)).to eq(1)
-      expect(summary.test_cases.total).to eq(1)
+      expect([summary.test_cases.total(:undefined), summary.test_cases.total]).to eq([1, 1])
     end
 
     it 'handles flaky test cases' do
@@ -57,9 +52,7 @@ describe Cucumber::Core::Report::Summary do
       event_bus.test_case_finished(test_case, failed_result)
       event_bus.test_case_finished(test_case, passed_result)
 
-      expect(summary.test_cases.total(:failed)).to eq(0)
-      expect(summary.test_cases.total(:flaky)).to eq(1)
-      expect(summary.test_cases.total).to eq(1)
+      expect(%i[failed flaky].map { |status| summary.test_cases.total(status) } << summary.test_cases.total).to eq([0, 1, 1])
     end
 
     it 'handles flaky with following skip test cases' do
@@ -67,10 +60,7 @@ describe Cucumber::Core::Report::Summary do
       event_bus.test_case_finished(test_case, failed_result)
       event_bus.test_case_finished(test_case, skipped_result)
 
-      expect(summary.test_cases.total(:failed)).to eq(0)
-      expect(summary.test_cases.total(:skipped)).to eq(0)
-      expect(summary.test_cases.total(:flaky)).to eq(1)
-      expect(summary.test_cases.total).to eq(1)
+      expect(%i[failed skipped flaky].map { |status| summary.test_cases.total(status) } << summary.test_cases.total).to eq([0, 0, 1, 1])
     end
   end
 
@@ -81,36 +71,31 @@ describe Cucumber::Core::Report::Summary do
       it 'counts passed test steps' do
         event_bus.test_step_finished(test_step, passed_result)
 
-        expect(summary.test_steps.total(:passed)).to eq(1)
-        expect(summary.test_steps.total).to eq(1)
+        expect([summary.test_steps.total(:passed), summary.test_steps.total]).to eq([1, 1])
       end
 
       it 'counts failed test cases' do
         event_bus.test_step_finished(test_step, failed_result)
 
-        expect(summary.test_steps.total(:failed)).to eq(1)
-        expect(summary.test_steps.total).to eq(1)
+        expect([summary.test_steps.total(:failed), summary.test_steps.total]).to eq([1, 1])
       end
 
       it 'counts pending test cases' do
         event_bus.test_step_finished(test_step, pending_result)
 
-        expect(summary.test_steps.total(:pending)).to eq(1)
-        expect(summary.test_steps.total).to eq(1)
+        expect([summary.test_steps.total(:pending), summary.test_steps.total]).to eq([1, 1])
       end
 
       it 'counts skipped test cases' do
         event_bus.test_step_finished(test_step, skipped_result)
 
-        expect(summary.test_steps.total(:skipped)).to eq(1)
-        expect(summary.test_steps.total).to eq(1)
+        expect([summary.test_steps.total(:skipped), summary.test_steps.total]).to eq([1, 1])
       end
 
       it 'counts undefined test cases' do
         event_bus.test_step_finished(test_step, undefined_result)
 
-        expect(summary.test_steps.total(:undefined)).to eq(1)
-        expect(summary.test_steps.total).to eq(1)
+        expect([summary.test_steps.total(:undefined), summary.test_steps.total]).to eq([1, 1])
       end
     end
 
