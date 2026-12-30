@@ -11,6 +11,8 @@ Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blo
 ## [Unreleased]
 ### Fixed
 - Exception `stack_trace` on result messages now starts with `Type: message`, and `type` is always a string
+- Performed a further AI sweep of rubocop offenses across the entire repo (Total offense count in the v21 release is
+~60% lower than the previous v20 release)
 
 ## [21.0.0] - 2026-12-23
 ### Changed
