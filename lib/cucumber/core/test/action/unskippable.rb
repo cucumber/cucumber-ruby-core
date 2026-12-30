@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require 'cucumber/core/test/result'
-require 'cucumber/core/test/action/defined'
+require_relative '../result'
+require_relative 'defined'
 
 module Cucumber
   module Core
