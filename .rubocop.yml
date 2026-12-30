@@ -37,6 +37,19 @@ Lint/RescueException:
 RSpec/ExampleLength:
   CountAsOne: ['array', 'hash', 'heredoc']
 
+# The Gherkin writer DSL used in the specs has `feature` and `scenario` methods (and `example`),
+# which are not RSpec example groups or examples, so stop RuboCop treating them as such
+RSpec:
+  Language:
+    ExampleGroups:
+      inherit_mode:
+        override: [Regular]
+      Regular: [describe, context]
+    Examples:
+      inherit_mode:
+        override: [Regular]
+      Regular: [it]
+
 # Stylistic preference for cucumber
 RSpec/MessageSpies:
   EnforcedStyle: receive

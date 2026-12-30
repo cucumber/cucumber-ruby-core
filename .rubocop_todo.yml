@@ -47,15 +47,3 @@ RSpec/MultipleMemoizedHelpers:
 RSpec/NestedGroups:
   Max: 5
 
-# Offense count: 20
-# Configuration parameters: AllowedPatterns.
-# AllowedPatterns: ^expect_, ^assert_
-RSpec/NoExpectationExample:
-  Exclude:
-    - 'spec/cucumber/core/compiler_spec.rb'
-    - 'spec/cucumber/core/filter_spec.rb'
-    - 'spec/cucumber/core/gherkin/parser_spec.rb'
-    - 'spec/cucumber/core/gherkin/writer_spec.rb'
-    - 'spec/cucumber/core/test/case_spec.rb'
-    - 'spec/cucumber/core/test/locations_filter_spec.rb'
-    - 'spec/cucumber/core_spec.rb'
