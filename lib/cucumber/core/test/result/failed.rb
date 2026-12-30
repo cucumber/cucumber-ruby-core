@@ -70,12 +70,12 @@ module Cucumber
             Cucumber::Messages::Exception.new(
               type: exception.class.to_s,
               message: exception.message,
-              stack_trace: exception_backtrace
+              stack_trace: stack_trace
             )
           end
 
-          def exception_backtrace
-            "#{exception.class}: #{exception.message}\n#{exception.backtrace&.join("\n")}"
+          def stack_trace
+            ["#{exception.class}: #{exception.message}", *exception.backtrace].join("\n")
           end
         end
       end

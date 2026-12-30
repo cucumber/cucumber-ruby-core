@@ -34,6 +34,20 @@ describe Cucumber::Core::Test::Result::Ambiguous do
     it 'has a duration' do
       expect(result.to_message.duration).to have_attributes(seconds: 0, nanos: 0)
     end
+
+    it 'has an exception with a string type and a stack trace headed by type and message' do
+      result = described_class.new('message')
+
+      expect(result.to_message.exception)
+        .to have_attributes(type: 'Cucumber::Core::Test::Result::Ambiguous', message: 'message',
+                            stack_trace: 'Cucumber::Core::Test::Result::Ambiguous: message')
+    end
+
+    it 'appends the backtrace after the stack trace header' do
+      result = described_class.new('message').with_appended_backtrace(double(backtrace_line: 'Line 1'))
+
+      expect(result.to_message.exception.stack_trace).to eq("Cucumber::Core::Test::Result::Ambiguous: message\nLine 1")
+    end
   end
 
   it { expect(result.to_sym).to eq(:ambiguous) }

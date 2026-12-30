@@ -96,7 +96,7 @@ describe Cucumber::Core::Test::Result::Failed do
         .to have_attributes(
           type: 'StandardError',
           message: 'error message',
-          stack_trace: a_string_ending_with("Line 1\nLine 2\nLine 3")
+          stack_trace: a_string_starting_with("StandardError: error message\n").and(a_string_ending_with("Line 1\nLine 2\nLine 3"))
         )
     end
   end

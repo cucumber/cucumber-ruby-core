@@ -24,7 +24,7 @@ module Cucumber
             Cucumber::Messages::TestStepResult.new(
               status: status,
               duration: duration.to_message_duration,
-              message: exception.message,
+              message: message,
               exception: exception_sub_message
             )
           end
@@ -55,14 +55,14 @@ module Cucumber
 
           def exception_sub_message
             Cucumber::Messages::Exception.new(
-              type: exception.class.to_s,
-              message: exception.message,
-              stack_trace: exception_backtrace
+              type: self.class.to_s,
+              message: message,
+              stack_trace: stack_trace
             )
           end
 
-          def exception_backtrace
-            "#{exception.class}: #{exception.message}\n#{exception.backtrace&.join("\n")}"
+          def stack_trace
+            ["#{self.class}: #{message}", *backtrace].join("\n")
           end
         end
       end
