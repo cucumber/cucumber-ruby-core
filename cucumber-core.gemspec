@@ -5,7 +5,7 @@ require_relative 'lib/cucumber/core/version'
 Gem::Specification.new do |s|
   s.name        = 'cucumber-core'
   s.version     = Cucumber::Core::VERSION
-  s.authors     = ['Aslak Hellesøy', 'Matt Wynne', 'Steve Tooke', 'Oleg Sukhodolsky', 'Tom Brand']
+  s.authors     = ['Aslak Hellesøy', 'Matt Wynne', 'Steve Tooke', 'Oleg Sukhodolsky', 'Tom Brand', 'Luke Hill']
   s.description = 'Core library for the Cucumber BDD app'
   s.summary     = "cucumber-core-#{s.version}"
   s.email       = 'cukes@googlegroups.com'
@@ -24,11 +24,11 @@ Gem::Specification.new do |s|
     'funding_uri' => 'https://opencollective.com/cucumber'
   }
 
-  s.add_dependency 'cucumber-gherkin', '> 36', '< 44'
+  s.add_dependency 'cucumber-gherkin', '> 39', '< 44'
   s.add_dependency 'cucumber-messages', '> 31', '< 37'
-  s.add_dependency 'cucumber-tag-expressions', '> 6', '< 13'
+  s.add_dependency 'cucumber-tag-expressions', '> 7', '< 13'
 
-  s.add_development_dependency 'rake', '~> 13.3'
+  s.add_development_dependency 'rake', '~> 13.4'
   s.add_development_dependency 'rspec', '~> 3.13'
   s.add_development_dependency 'rubocop', '~> 1.93.0'
   s.add_development_dependency 'rubocop-packaging', '~> 0.6.0'

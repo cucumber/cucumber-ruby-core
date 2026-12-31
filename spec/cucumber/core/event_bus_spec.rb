@@ -121,10 +121,7 @@ describe Cucumber::Core::EventBus do
 
     it 'allows subscription by symbol (Event ID)' do
       received_payload = nil
-      event_bus.on(:test_event) do |event|
-        received_payload = event
-      end
-
+      event_bus.on(:test_event) { |event| received_payload = event }
       event_bus.test_event :some_attribute
 
       expect(received_payload.some_attribute).to eq(:some_attribute)

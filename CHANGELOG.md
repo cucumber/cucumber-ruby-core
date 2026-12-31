@@ -9,8 +9,18 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 Please visit [cucumber/CONTRIBUTING.md](https://github.com/cucumber/cucumber/blob/master/CONTRIBUTING.md) for more info on how to contribute to Cucumber.
 
 ## [Unreleased]
+### Changed
+- Moved the internal Gherkin writer helper modules into `lib/cucumber/core/gherkin/writer/helpers/`, with `helpers.rb`
+now acting purely as a loader
+- Internal requires now use `require_relative`, and the Gherkin writer requires are sorted alphabetically
+- Stopped RuboCop treating the Gherkin writer DSL methods (`feature`, `scenario`, `example`) as RSpec keywords, which
+removes the `RSpec/NoExpectationExample` exclusions
+- Reduced the `RSpec/ExampleLength` and `RSpec/MultipleExpectations` rubocop offenses
+
 ### Fixed
 - Exception `stack_trace` on result messages now starts with `Type: message`, and `type` is always a string
+- Performed a further AI sweep of rubocop offenses across the entire repo (Total offense count in the v21 release is
+~60% lower than the previous v20 release)
 
 ## [21.0.0] - 2026-12-23
 ### Changed

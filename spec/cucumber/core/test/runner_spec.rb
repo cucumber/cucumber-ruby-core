@@ -223,16 +223,12 @@ describe Cucumber::Core::Test::Runner do
       let(:test_steps) { [failing_step, passing_step] }
 
       it 'emits the test_step_finished event with a failed result' do
-        expect(event_bus).to receive(:test_step_finished).with(failing_step, anything) do |_reported_test_step, result|
-          expect(result).to be_failed
-        end
+        expect(event_bus).to receive(:test_step_finished).with(failing_step, be_failed)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_step_finished event with a skipped result' do
-        expect(event_bus).to receive(:test_step_finished).with(passing_step, anything) do |_reported_test_step, result|
-          expect(result).to be_skipped
-        end
+        expect(event_bus).to receive(:test_step_finished).with(passing_step, be_skipped)
         test_case.describe_to(runner)
       end
 
@@ -256,16 +252,12 @@ describe Cucumber::Core::Test::Runner do
       let(:test_steps) { [undefined_step, passing_step] }
 
       it 'emits a test_step_finished event when executing an undefined step' do
-        expect(event_bus).to receive(:test_step_finished).with(undefined_step, anything) do |reported_test_step, _result|
-          expect(reported_test_step).to be_a(Cucumber::Core::Test::Step)
-        end
+        expect(event_bus).to receive(:test_step_finished).with(undefined_step, anything)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_step_finished event with an undefined result' do
-        expect(event_bus).to receive(:test_step_finished).with(undefined_step, anything) do |_reported_test_step, result|
-          expect(result).to be_undefined
-        end
+        expect(event_bus).to receive(:test_step_finished).with(undefined_step, be_undefined)
         test_case.describe_to(runner)
       end
 
@@ -277,30 +269,22 @@ describe Cucumber::Core::Test::Runner do
       end
 
       it 'emits a test_step_finished event when executing a skipped step' do
-        expect(event_bus).to receive(:test_step_finished).with(passing_step, anything) do |reported_test_step, _result|
-          expect(reported_test_step).to be_a(Cucumber::Core::Test::Step)
-        end
+        expect(event_bus).to receive(:test_step_finished).with(passing_step, anything)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_step_finished event with a skipped result' do
-        expect(event_bus).to receive(:test_step_finished).with(passing_step, anything) do |_reported_test_step, result|
-          expect(result).to be_skipped
-        end
+        expect(event_bus).to receive(:test_step_finished).with(passing_step, be_skipped)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_case_finished event with an undefined result' do
-        expect(event_bus).to receive(:test_case_finished) do |_reported_test_case, result|
-          expect(result).to be_undefined
-        end
+        expect(event_bus).to receive(:test_case_finished).with(anything, be_undefined)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_case_finished event with an exception object' do
-        expect(event_bus).to receive(:test_case_finished) do |_reported_test_case, result|
-          expect(result.exception).to be_a StandardError
-        end
+        expect(event_bus).to receive(:test_case_finished).with(anything, have_attributes(exception: be_a(StandardError)))
         test_case.describe_to(runner)
       end
     end
@@ -309,16 +293,12 @@ describe Cucumber::Core::Test::Runner do
       let(:test_steps) { [undefined_step, ambiguous_step] }
 
       it 'emits a test_step_finished event when executing an undefined step' do
-        expect(event_bus).to receive(:test_step_finished).with(undefined_step, anything) do |reported_test_step, _result|
-          expect(reported_test_step).to be_a(Cucumber::Core::Test::Step)
-        end
+        expect(event_bus).to receive(:test_step_finished).with(undefined_step, anything)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_step_finished event with an undefined result' do
-        expect(event_bus).to receive(:test_step_finished).with(undefined_step, anything) do |_reported_test_step, result|
-          expect(result).to be_undefined
-        end
+        expect(event_bus).to receive(:test_step_finished).with(undefined_step, be_undefined)
         test_case.describe_to(runner)
       end
 
@@ -330,30 +310,22 @@ describe Cucumber::Core::Test::Runner do
       end
 
       it 'emits a test_step_finished event when executing a skipped step' do
-        expect(event_bus).to receive(:test_step_finished).with(ambiguous_step, anything) do |reported_test_step, _result|
-          expect(reported_test_step).to be_a(Cucumber::Core::Test::Step)
-        end
+        expect(event_bus).to receive(:test_step_finished).with(ambiguous_step, anything)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_step_finished event with an ambiguous result' do
-        expect(event_bus).to receive(:test_step_finished).with(ambiguous_step, anything) do |_reported_test_step, result|
-          expect(result).to be_ambiguous
-        end
+        expect(event_bus).to receive(:test_step_finished).with(ambiguous_step, be_ambiguous)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_case_finished event with an ambiguous result' do
-        expect(event_bus).to receive(:test_case_finished) do |_reported_test_case, result|
-          expect(result).to be_ambiguous
-        end
+        expect(event_bus).to receive(:test_case_finished).with(anything, be_ambiguous)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_case_finished event with an exception object' do
-        expect(event_bus).to receive(:test_case_finished) do |_reported_test_case, result|
-          expect(result.exception).to be_a StandardError
-        end
+        expect(event_bus).to receive(:test_case_finished).with(anything, have_attributes(exception: be_a(StandardError)))
         test_case.describe_to(runner)
       end
     end
@@ -362,37 +334,27 @@ describe Cucumber::Core::Test::Runner do
       let(:test_steps) { [undefined_step, failing_hook] }
 
       it 'emits a test_step_finished event when executing an undefined step' do
-        expect(event_bus).to receive(:test_step_finished).with(undefined_step, anything) do |reported_test_step, _result|
-          expect(reported_test_step).to be_a(Cucumber::Core::Test::Step)
-        end
+        expect(event_bus).to receive(:test_step_finished).with(undefined_step, anything)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_step_finished event with an undefined result' do
-        expect(event_bus).to receive(:test_step_finished).with(undefined_step, anything) do |_reported_test_step, result|
-          expect(result).to be_undefined
-        end
+        expect(event_bus).to receive(:test_step_finished).with(undefined_step, be_undefined)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_step_finished event with a failing result' do
-        expect(event_bus).to receive(:test_step_finished).with(failing_hook, anything) do |_reported_test_step, result|
-          expect(result).to be_failed
-        end
+        expect(event_bus).to receive(:test_step_finished).with(failing_hook, be_failed)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_case_finished event with a failing result' do
-        expect(event_bus).to receive(:test_case_finished) do |_reported_test_case, result|
-          expect(result).to be_failed
-        end
+        expect(event_bus).to receive(:test_case_finished).with(anything, be_failed)
         test_case.describe_to(runner)
       end
 
       it 'emits a test_case_finished event with an exception object' do
-        expect(event_bus).to receive(:test_case_finished) do |_reported_test_case, result|
-          expect(result.exception).to be_a StandardError
-        end
+        expect(event_bus).to receive(:test_case_finished).with(anything, have_attributes(exception: be_a(StandardError)))
         test_case.describe_to(runner)
       end
 
@@ -449,6 +411,12 @@ describe Cucumber::Core::Test::Runner do
       end
     end
 
+    let(:early_failing_around_hook) { Cucumber::Core::Test::AroundHook.new { |_block| raise StandardError } }
+    let(:early_failing_test_case) do
+      Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
+                                     around_hooks: [early_failing_around_hook])
+    end
+
     it "passes normally when around hooks don't fail" do
       test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
                                                  around_hooks: [passing_around_hook])
@@ -459,23 +427,17 @@ describe Cucumber::Core::Test::Runner do
     end
 
     it 'gets a failed result if the Around hook fails before the test case is run' do
-      around_hook = Cucumber::Core::Test::AroundHook.new { |_block| raise StandardError }
-      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
-                                                 around_hooks: [around_hook])
-      allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
+      allow(event_bus).to receive(:test_case_finished).with(early_failing_test_case, anything) do |_reported_test_case, result|
         expect(result).to be_failed
       end
-      test_case.describe_to(runner)
+      early_failing_test_case.describe_to(runner)
     end
 
     it 'returns the exception object if the Around hook fails before the test case is run' do
-      around_hook = Cucumber::Core::Test::AroundHook.new { |_block| raise StandardError }
-      test_case = Cucumber::Core::Test::Case.new(id: double, name: double, test_steps: [passing_step], location: double, parent_locations: double, tags: double, language: double,
-                                                 around_hooks: [around_hook])
-      allow(event_bus).to receive(:test_case_finished).with(test_case, anything) do |_reported_test_case, result|
+      allow(event_bus).to receive(:test_case_finished).with(early_failing_test_case, anything) do |_reported_test_case, result|
         expect(result.exception).to be_a StandardError
       end
-      test_case.describe_to(runner)
+      early_failing_test_case.describe_to(runner)
     end
 
     it 'gets a failed result if the Around hook fails after the test case is run' do

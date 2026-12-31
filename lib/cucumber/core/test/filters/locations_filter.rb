@@ -22,12 +22,14 @@ module Cucumber
 
         private
 
+        def matching_test_cases(filter_location)
+          test_cases[filter_location.file].select do |test_case|
+            test_case.match_locations?([filter_location])
+          end
+        end
+
         def sorted_test_cases
-          filter_locations.map do |filter_location|
-            test_cases[filter_location.file].select do |test_case|
-              test_case.match_locations?([filter_location])
-            end
-          end.flatten.uniq
+          filter_locations.map { |filter_location| matching_test_cases(filter_location) }.flatten.uniq
         end
 
         def test_cases
